@@ -7,7 +7,7 @@
  */
 
 import { ResponseRouter } from './vendor/orvel-basic-engine.esm.js?v=20261111basic';
-import { boutiqueConfig } from './config.js?v=20261125insta';
+import { boutiqueConfig } from './config.js?v=20261129v4';
 
 const KB_URL = new URL('./orvel-basic-kb.json?v=20261125mixkb', import.meta.url).href;
 
@@ -284,7 +284,7 @@ function tryResolveActiveProductFollowUp(query, activeCtx, catalog, router) {
 
   if (/\b(price|qeemat|kimat|cost|rate|kitne|kitna|how much|pkr)\b/i.test(lower)) {
     return {
-      text: `The price for **${name}** (${sku}) is **${priceText}**.\n\n• **Availability:** ${kbProduct?.inStock !== false ? '✅ In Stock — Ready for insured dispatch across Pakistan' : 'Currently Out of Stock'}\n• **Delivery:** ${Number(prod.price) > 15000 ? 'Complimentary insured courier & COD across Pakistan' : 'PKR 500 standard courier (free above PKR 15,000)'}`,
+      text: `The price for **${name}** (${sku}) is **${priceText}**.\n\n• **Availability:** ${kbProduct?.inStock !== false ? '✅ In Stock — Ready for insured dispatch across Pakistan' : 'Currently Out of Stock'}\n• **Delivery:** ${Number(prod.price) > 15000 ? 'Complimentary insured courier & COD across Pakistan' : 'PKR 200 standard courier (free above PKR 15,000)'}`,
       intent: 'PRODUCT_PRICE',
       products: cards,
       suggestions: ['What is its strap material?', 'Is it water resistant?', 'How do I place an order with ORVÉL?'],

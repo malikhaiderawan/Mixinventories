@@ -60,7 +60,7 @@
 
   <!-- Core Stylesheets -->
   <link rel="stylesheet" href="css/main.css?v=20261125scrollfix3">
-  <link rel="stylesheet" href="css/components.css?v=20261126herofix3">
+  <link rel="stylesheet" href="css/components.css?v=20261129v3">
   <link rel="stylesheet" href="css/animations.css?v=20261108arachne2">
   <link rel="stylesheet" href="css/category-showcase.css?v=20261125cardwish">
 
@@ -792,6 +792,8 @@
                 aria-selected="false">Quartz</button>
               <button type="button" class="filter-pill" data-movement="Semi-Automatic" role="tab"
                 aria-selected="false">Semi-Automatic</button>
+              <button type="button" class="filter-pill" data-movement="Women" role="tab"
+                aria-selected="false">Women</button>
             </div>
 
             <!-- Compact Search Input (Top Right on Desktop) -->
@@ -860,6 +862,7 @@
                   <option value="cartier">Cartier</option>
                   <option value="martyn-line">Martyn Line</option>
                   <option value="insuch">INSUCH</option>
+                  <option value="annie-time">Annie Time</option>
                 </select>
 
                 <select class="filter-select" id="filter-strap" aria-label="Strap Filter">
@@ -1531,7 +1534,7 @@
                 <div class="detail-care-text">
                   <p><strong>Insured Courier &amp; COD:</strong> Complimentary insured courier &amp; COD across Pakistan
                     above
-                    PKR 15,000 (PKR 500 below PKR 15,000). 24–48 hours in Lahore · 2–3 business days nationwide · 5–7
+                    PKR 15,000 (PKR 200 below PKR 15,000). 24–48 hours in Lahore · 2–3 business days nationwide · 5–7
                     business days international via DHL Express.</p>
                   <p><strong>2-Year Atelier Warranty:</strong> Covers movement, battery, and manufacturing defects, and
                     includes an individual movement inspection certificate.</p>
@@ -1884,7 +1887,7 @@
               <span style="color:var(--color-champagne); font-weight:700;">✓</span>
               <div>
                 <strong style="color:#fff;">Complimentary Insured Courier &amp; Cash on Delivery (COD):</strong>
-                Available across Pakistan for all orders above PKR 15,000. Flat shipping fee of PKR 500 for orders under
+                Available across Pakistan for all orders above PKR 15,000. Flat shipping fee of PKR 200 for orders under
                 threshold.
               </div>
             </li>
@@ -1987,9 +1990,8 @@
         btn.setAttribute('title', lbl);
         btn.setAttribute('aria-label', lbl);
       }
-      var feed = document.getElementById('concierge-messages-feed');
-      if (feed) {
-        setTimeout(function () { feed.scrollTop = feed.scrollHeight; }, 120);
+      if (window.concierge && typeof window.concierge.scrollToLatestTurnTop === 'function') {
+        setTimeout(function () { window.concierge.scrollToLatestTurnTop(); }, 180);
       }
     };
 
@@ -2086,8 +2088,8 @@
   </a>
 
   <!-- Application Entry Point (ES Module) -->
-  <script type="module" src="js/app.js?v=20261126herofix5"></script>
-  <script type="module" src="js/category-showcase.js?v=20261125cardwish"></script>
+  <script type="module" src="js/app.js?v=20261129v4"></script>
+  <script type="module" src="js/category-showcase.js?v=20261129v4"></script>
 </body>
 
 </html>

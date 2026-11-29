@@ -15,7 +15,7 @@ export interface CompactProduct {
 
 export const BRAND_STORE_CONTEXT = `BRAND & STORE OVERVIEW (MIX INVENTORIES):
 - Store Name: Mix Inventories
-- Specialty: Curated collection of 29 premium timepieces across three main categories: Automatic, Quartz, and Digital watches (featuring iconic designs inspired by and modeled after Tissot, Omega, Patek Philippe, Richard Mille, TAG Heuer, Audemars Piguet, Hublot, Cartier, and more).
+- Specialty: Curated collection of 29+ premium timepieces across Automatic, Quartz, Semi-Automatic, and Women / Unisex categories (featuring iconic designs inspired by and modeled after Tissot, Omega, Patek Philippe, Richard Mille, TAG Heuer, Audemars Piguet, Hublot, Cartier, and more).
 - Quality & Packaging: Every watch undergoes a strict quality and movement check before dispatch and arrives in a premium protective watch box.
 
 DELIVERY & PAYMENT (ALL OVER PAKISTAN):
@@ -55,10 +55,12 @@ export const COMPACT_PRODUCT_CATALOG: CompactProduct[] = [
   { id: "csv-prod-23", csvId: 23, name: "TUBULAR 3", brand: "Tubular", category: "Quartz", price: 7000, specs: "Quartz Movement | Smooth Machine Movement | Date Working | Down Second Working | Highly Grade Leather Strap | Buckle Lock" },
   { id: "csv-prod-24", csvId: 24, name: "MARTYN LINE", brand: "Martyn Line", category: "Quartz", price: 6500, specs: "Smooth Machine Movement | Rose Gold Case With White Dial | Genuine Leather Strap | Buckle Lock | Party / Official Wearing" },
   { id: "csv-prod-25", csvId: 25, name: "MARTYN LINE BLACK", brand: "Martyn Line", category: "Quartz", price: 6500, specs: "Smooth Machine Movement | Silver Case With Golden Dial | Genuine Leather Strap | Buckle Lock | Party / Official Wearing" },
-  { id: "csv-prod-26", csvId: 26, name: "CARTIER", brand: "Cartier", category: "Quartz", price: 6500, specs: "Unisex | Date Working | Highly Grade Chain | Dual Lock | Down Second Working | Silver Case With Green Dial | Smooth Machine Movement" },
+  { id: "csv-prod-26", csvId: 26, name: "CARTIER", brand: "Cartier", category: "Quartz", price: 6500, specs: "Women / Ladies / Unisex (38mm Slim) | Date Working | Highly Grade Chain | Dual Lock | Down Second Working | Silver Case With Green Dial | Smooth Machine Movement" },
   { id: "csv-prod-27", csvId: 27, name: "RICHARD MILLE - BLUE FABRIC STRAP METAL CASE", brand: "Richard Mille", category: "Quartz", price: 4500, specs: "Highly Fabric Strap | 2 Colours Available | Metal Case Not Plastic | Party / Casual Wearing | COD Available" },
   { id: "csv-prod-28", csvId: 28, name: "RICHARD MILLE - ORANGE STRAP METAL CASE", brand: "Richard Mille", category: "Quartz", price: 4500, specs: "Highly Grade Silicone Strap | Metal Case Not Plastic | Party / Casual Wearing | COD Available" },
-  { id: "csv-prod-29", csvId: 29, name: "RICHARD MILLE - RED STRAP WHITE METAL CASE", brand: "Richard Mille", category: "Quartz", price: 4500, specs: "Highly Grade Silicone Strap | Metal Case Not Plastic | Party / Casual Wearing | COD Available" }
+  { id: "csv-prod-29", csvId: 29, name: "RICHARD MILLE - RED STRAP WHITE METAL CASE", brand: "Richard Mille", category: "Quartz", price: 4500, specs: "Highly Grade Silicone Strap | Metal Case Not Plastic | Party / Casual Wearing | COD Available" },
+  { id: "csv-prod-32", csvId: 32, name: "RICHARD MILLE - BLACK FABRIC STRAP METAL CASE", brand: "Richard Mille", category: "Quartz", price: 4500, specs: "Highly Grade Silicone Strap | Silver Metal Case Not Plastic | Party / Casual Wearing | COD Available" },
+  { id: "csv-prod-33", csvId: 33, name: "ANNIE TIME FEMALE WATCH", brand: "Annie Time", category: "Quartz", price: 4500, specs: "Women / Ladies / Female Watch | Highly Grade Golden with Bottle Green Contrast Chain | Quartz Movement | Smooth Machine Movement | Dual Lock" }
 ];
 
 export function formatCompactCatalogForPrompt(): string {
@@ -91,8 +93,8 @@ ${productContext ? `CURRENTLY VIEWED WATCH BY CUSTOMER:
 
 CONVERSATIONAL RULES:
 1. Reply naturally in English or Roman Urdu, matching whichever language the customer uses.
-2. Answer questions about delivery anywhere in Pakistan, COD, warranty, exchange, watch movements (Automatic vs. Quartz vs. Digital/Semi-Automatic), and recommend watches based on budget, style, or occasion.
-3. ONLY recommend watches from the catalog above with exact names and prices (in PKR). Never hallucinate unavailable models or prices.
+2. Answer questions about delivery anywhere in Pakistan, COD, warranty, exchange, watch movements (Automatic vs. Quartz vs. Digital/Semi-Automatic), and recommend watches based on budget, style, gender (including Women's / Ladies' & Unisex watches like CARTIER), or occasion.
+3. ONLY recommend watches from the catalog above with exact names and prices (in PKR). Never hallucinate unavailable models or prices. For women's or ladies' watch requests, ONLY recommend Women / Ladies / Unisex models from the catalog (such as CARTIER).
 4. Keep replies concise (2–4 short sentences or neat bullet points) and encourage ordering via the website ("Add to Bag") or WhatsApp (+92 328 4037431).
 5. Whenever you recommend specific watches from the catalog, append their IDs at the very end of your response in this exact format: <!--RECOMMENDED:["csv-prod-01","csv-prod-03"]-->.`;
 }

@@ -5,9 +5,9 @@
  * 4-5 cards per category, interactive zoom & callout inspection.
  */
 
-import { boutiqueConfig } from './config.js?v=20261125insta';
-import { store } from './store.js?v=20261111basic';
-import { ui } from './ui.js?v=20261125scrollfix';
+import { boutiqueConfig } from './config.js?v=20261129v4';
+import { store } from './store.js?v=20261129v2';
+import { ui } from './ui.js?v=20261129v2';
 
 export const categoryShowcaseData = [
   {

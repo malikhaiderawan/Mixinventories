@@ -4,8 +4,8 @@
  * Designed & Engineered for MalikAxiom Technology
  */
 
-import { store } from './store.js?v=20261111basic';
-import { boutiqueConfig } from './config.js?v=20261125insta';
+import { store } from './store.js?v=20261129v2';
+import { boutiqueConfig } from './config.js?v=20261129v4';
 
 export class UIManager {
   constructor() {
@@ -1370,16 +1370,21 @@ export class UIManager {
       if (e.target === demoModal) this.closeDemoModal();
     });
 
-    checkoutBtn?.addEventListener('click', () => {
+    checkoutBtn?.addEventListener('click', (e) => {
+      e.preventDefault();
       const cart = store.getCart();
-      if (cart.length === 0) {
+      const persistedCart = cart.length > 0 ? cart : store.loadCart();
+      if (persistedCart.length === 0) {
         this.showToast('Please add a timepiece to your bag before checking out.');
         return;
       }
 
       if (boutiqueConfig.contact.isWhatsAppConfigured) {
         const url = store.getWhatsAppCheckoutUrl();
-        window.open(url, '_blank');
+        const waWindow = window.open(url, '_blank', 'noopener,noreferrer');
+        if (!waWindow || waWindow.closed || typeof waWindow.closed === 'undefined') {
+          window.location.href = url;
+        }
       } else {
         const previewEl = document.getElementById('demo-wa-preview');
         if (previewEl) {

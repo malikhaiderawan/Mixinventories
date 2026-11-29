@@ -799,7 +799,7 @@
       "name": "CARTIER",
       "brand": "Cartier",
       "category": "Quartz Watch",
-      "description": "CARTIER featuring Unisex | Date Working | Highly Grade Chain | Dual Lock | Down Second Working | Silver Case With Green Dial | Smooth Machine Movement. Luxury finishing with smooth sweep movement and precision craftsmanship.",
+      "description": "CARTIER featuring Women / Ladies / Unisex Fit | Date Working | Highly Grade Chain | Dual Lock | Down Second Working | Silver Case With Green Dial | Smooth Machine Movement. Luxury finishing with smooth sweep movement and precision craftsmanship.",
       "price": 6500,
       "currency": "PKR",
       "inStock": true,
@@ -929,7 +929,7 @@
         "Kitne din mein milegi",
         "COD charges"
       ],
-      "answer": "🚚 **Nationwide Shipping & COD:**\n\n• **Major Cities (Lahore, Karachi, Islamabad/Rawalpindi):** 2–4 working days\n• **Nationwide Pakistan:** 4–6 working days\n• **Complimentary Insured Delivery:** Free on orders above **PKR 15,000** (PKR 500 standard courier below PKR 15,000).",
+      "answer": "🚚 **Nationwide Shipping & COD:**\n\n• **Major Cities (Lahore, Karachi, Islamabad/Rawalpindi):** 2–4 working days\n• **Nationwide Pakistan:** 4–6 working days\n• **Complimentary Insured Delivery:** Free on orders above **PKR 15,000** (PKR 200 standard courier below PKR 15,000).",
       "tags": [
         "shipping",
         "delivery",
@@ -1062,7 +1062,7 @@
   "policies": {
     "shipping": {
       "timeframe": "2–4 working days in major cities (Lahore, Karachi, Islamabad/Rawalpindi) and 4–6 working days nationwide",
-      "charges": "PKR 500 standard courier fee for orders below PKR 15,000",
+      "charges": "PKR 200 standard courier fee for orders below PKR 15,000",
       "freeThreshold": 15000,
       "courier": "Tracked Insured Courier (Pakistan)",
       "sameDayCities": [],

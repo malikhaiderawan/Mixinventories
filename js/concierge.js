@@ -7,9 +7,9 @@
  * Zero runtime dependency on legacy `engine-v3.js`.
  */
 
-import { boutiqueConfig } from './config.js?v=20261125insta';
-import { store } from './store.js?v=20261111basic';
-import { ui } from './ui.js?v=20261125scrollfix';
+import { boutiqueConfig } from './config.js?v=20261129v4';
+import { store } from './store.js?v=20261129v2';
+import { ui } from './ui.js?v=20261129v2';
 
 const SAFE_BRIDGE_FALLBACK_REPLY =
   "I'm temporarily unable to retrieve an automated response. Please reach our concierge directly on WhatsApp below for immediate assistance.";
@@ -237,7 +237,8 @@ class OrvelConcierge {
     }
   }
 
-  open() {
+  open(options = {}) {
+    const { skipScroll = false } = options || {};
     this.isOpen = true;
     this.hideTeaser();
     this.widgetEl?.classList.add('has-chat-open');
@@ -260,7 +261,9 @@ class OrvelConcierge {
       if (!isMobile) {
         this.inputEl?.focus();
       }
-      this.scrollToBottom();
+      if (!skipScroll) {
+        this.scrollToLatestTurnTop();
+      }
     }, 350);
   }
 
@@ -320,7 +323,7 @@ class OrvelConcierge {
     }
 
     setTimeout(() => {
-      this.scrollToBottom(true);
+      this.scrollToLatestTurnTop();
     }, 200);
   }
 
@@ -546,8 +549,8 @@ class OrvelConcierge {
       this.contextBannerEl.style.display = 'flex';
     }
 
-    // Open Concierge Panel
-    this.open();
+    // Open Concierge Panel (skip bottom-scroll so the contextual reply stays aligned at the top)
+    this.open({ skipScroll: true });
 
     // Add contextual welcome message
     const welcomeContextMsg = `Welcome! I see you are inspecting the **${product.name}** (${this.activeProductContext.variant}) from our ${this.activeProductContext.collection} collection, priced at **${store.formatPKR(product.price)}**.\n\nWould you like to explore its ${product.movementType} calibre specifications, evaluate its ${product.caseSize} wrist proportion, or compare it with another timepiece in our atelier?`;
@@ -758,6 +761,17 @@ class OrvelConcierge {
     }
   }
 
+  _isWomenQuery(text) {
+    return /\b(women|woman|women's|womens|ladies|lady|ladies'|female|girl|girls|wife|sister|behn|behan|khawateen|aurat|unisex)\b/i.test(String(text || ''));
+  }
+
+  _isWomenProduct(p) {
+    if (!p) return false;
+    if (p.isWomen) return true;
+    const text = `${p.name || ''} ${p.brand || ''} ${p.category || ''} ${p.gender || ''} ${p.description || ''} ${(p.highlights || []).join(' ')}`;
+    return /\b(women|woman|women's|ladies|lady|unisex|female|girl|girls)\b/i.test(text);
+  }
+
   /**
    * Instant Local Catalog Match (zero delay) for direct brand, model, or budget queries.
    * Returns null for general questions, comparisons, delivery/warranty FAQs, or occasion advice
@@ -775,6 +789,18 @@ class OrvelConcierge {
 
     const catalog = boutiqueConfig.products || [];
     if (!catalog.length) return null;
+
+    // Check women's / ladies' watch query directly (e.g. "women", "women watches", "show ladies watches")
+    if (this._isWomenQuery(q) && q.split(/\s+/).length <= 7) {
+      const womenMatched = catalog.filter((p) => this._isWomenProduct(p)).slice(0, 4);
+      if (womenMatched.length > 0) {
+        return {
+          text: `Here are our curated **Women's / Ladies' (Unisex)** timepieces in stock with nationwide Cash on Delivery:`,
+          products: womenMatched,
+          suggestions: ['Cartier price?', 'Cash on Delivery?', 'Show all watches', 'Order via WhatsApp']
+        };
+      }
+    }
 
     // Check explicit budget filter like "under 8000", "under 8,000", "under 10k"
     const budgetMatch = q.match(/(?:under|below|less than|within|max)\s*(?:pkr|rs\.?)?\s*([\d,]+)\s*(k)?/i);
@@ -811,7 +837,8 @@ class OrvelConcierge {
       { key: 'tubular', match: (p) => /tubular/i.test(`${p.brand} ${p.name}`) },
       { key: 'martyn', match: (p) => /martyn/i.test(`${p.brand} ${p.name}`) },
       { key: 'cartier', match: (p) => /cartier/i.test(`${p.brand} ${p.name}`) },
-      { key: 'insuch', match: (p) => /insuch/i.test(`${p.brand} ${p.name}`) }
+      { key: 'insuch', match: (p) => /insuch/i.test(`${p.brand} ${p.name}`) },
+      { key: 'annie', match: (p) => /annie/i.test(`${p.brand} ${p.name}`) }
     ];
 
     const matchedBrands = brandAliases.filter((b) => q.includes(b.key));
@@ -896,8 +923,9 @@ class OrvelConcierge {
 
     let products = this._hydrateRecommendedProducts(combinedIds, cleanText);
 
-    const isSuggestionQuery = /\b(suggest|recommend|btao|batao|dikhao|show|best|under|below|gift|wedding|shadi|party|office|casual|automatic|quartz|semi|budget|options?|choices?)\b/i.test(String(userQuery || ''));
-    if (isSuggestionQuery && products.length > 0 && products.length < 2 && catalog.length >= 2) {
+    const isWomenQuery = this._isWomenQuery(userQuery);
+    const isSuggestionQuery = /\b(suggest|recommend|btao|batao|dikhao|show|best|under|below|gift|wedding|shadi|party|office|casual|automatic|quartz|semi|budget|options?|choices?|women|ladies)\b/i.test(String(userQuery || ''));
+    if (isSuggestionQuery && products.length > 0 && products.length < 2 && catalog.length >= 2 && !isWomenQuery) {
       const seen = new Set(products.map((p) => p.id));
       const baseBrand = String(products[0].brand || '').toLowerCase();
       const baseCat = String(products[0].movementType || products[0].category || '').toLowerCase();
@@ -953,11 +981,21 @@ class OrvelConcierge {
 
   _localKeywordFallback(text) {
     const q = String(text || '').toLowerCase();
-    const tokens = q.split(/\s+/).filter((t) => t.length >= 3);
     const catalog = boutiqueConfig.products || [];
+    if (this._isWomenQuery(q)) {
+      const womenMatched = catalog.filter((p) => this._isWomenProduct(p)).slice(0, 4);
+      if (womenMatched.length > 0) {
+        return {
+          text: "Here are our curated **Women's / Ladies' (Unisex)** timepieces in stock. You can add any watch directly to your bag or message us on WhatsApp for live video/pictures:",
+          products: womenMatched
+        };
+      }
+    }
+    const tokens = q.split(/\s+/).filter((t) => t.length >= 3);
     const scored = catalog
       .map((p) => {
-        const hay = `${p.name} ${p.brand} ${p.category} ${p.movementType || ''} ${p.description || ''}`.toLowerCase();
+        const womenTags = this._isWomenProduct(p) ? 'women ladies unisex' : '';
+        const hay = `${p.name} ${p.brand} ${p.category} ${p.movementType || ''} ${p.description || ''} ${womenTags}`.toLowerCase();
         const score = tokens.reduce((acc, tok) => acc + (hay.includes(tok) ? 1 : 0), 0);
         return { p, score };
       })
@@ -1171,15 +1209,19 @@ class OrvelConcierge {
     this.feedEl.appendChild(msgEl);
 
     if (role === 'assistant') {
+      const prevEl = msgEl.previousElementSibling;
+      const anchorEl = (prevEl && prevEl.classList.contains('is-user') && prevEl.offsetHeight <= 140)
+        ? prevEl
+        : msgEl;
       requestAnimationFrame(() => {
-        if (!this.feedEl) return;
-        this.feedEl.scrollTo({
-          top: Math.max(0, msgEl.offsetTop - 12),
-          behavior: 'smooth'
+        requestAnimationFrame(() => {
+          this.scrollToElementTop(anchorEl);
         });
       });
     } else {
-      this.scrollToBottom();
+      requestAnimationFrame(() => {
+        this.scrollToElementTop(msgEl);
+      });
     }
   }
 
@@ -1202,7 +1244,14 @@ class OrvelConcierge {
       </div>
     `;
     this.feedEl.appendChild(typingEl);
-    this.scrollToBottom();
+    const prevEl = typingEl.previousElementSibling;
+    if (prevEl && prevEl.classList.contains('is-user') && prevEl.offsetHeight <= 140) {
+      requestAnimationFrame(() => {
+        this.scrollToElementTop(prevEl);
+      });
+    } else {
+      this.scrollToBottom();
+    }
   }
 
   removeTypingIndicator() {
@@ -1250,6 +1299,29 @@ class OrvelConcierge {
     out = out.replace(/\n\n/g, '<br><br>').replace(/\n/g, '<br>');
 
     return out;
+  }
+
+  scrollToElementTop(el) {
+    if (!this.feedEl || !el) return;
+    const relativeTop = el.offsetParent === this.feedEl
+      ? el.offsetTop
+      : (el.getBoundingClientRect().top - this.feedEl.getBoundingClientRect().top + this.feedEl.scrollTop);
+    this.feedEl.scrollTo({
+      top: Math.max(0, relativeTop - 12),
+      behavior: 'smooth'
+    });
+  }
+
+  scrollToLatestTurnTop() {
+    if (!this.feedEl) return;
+    const messages = this.feedEl.querySelectorAll('.concierge-message:not(.is-typing)');
+    if (!messages.length) return;
+    const lastEl = messages[messages.length - 1];
+    const prevEl = lastEl.previousElementSibling;
+    const anchorEl = (lastEl.classList.contains('is-assistant') && prevEl && prevEl.classList.contains('is-user') && prevEl.offsetHeight <= 140)
+      ? prevEl
+      : lastEl;
+    this.scrollToElementTop(anchorEl);
   }
 
   scrollToBottom() {

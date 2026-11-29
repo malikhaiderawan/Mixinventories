@@ -4,11 +4,11 @@
  * Designed & Engineered for MalikAxiom Technology
  */
 
-import { boutiqueConfig } from './config.js?v=20261125insta';
-import { store } from './store.js?v=20261125scrollfix3';
-import { ui } from './ui.js?v=20261125scrollfix3';
-import { motion } from './animations.js?v=20261125scrollfix3';
-import { concierge } from './concierge.js?v=20261125chatcards2';
+import { boutiqueConfig } from './config.js?v=20261129v4';
+import { store } from './store.js?v=20261129v2';
+import { ui } from './ui.js?v=20261129v2';
+import { motion } from './animations.js?v=20261129v2';
+import { concierge } from './concierge.js?v=20261129v4';
 import {
   processBasicQuery,
   resetBridgeSession,
@@ -646,10 +646,14 @@ class OrvelApp {
       );
     }
 
-    // Filter by movement (All · Automatic · Quartz · Semi-Automatic · Digital)
+    // Filter by movement / audience (All · Automatic · Quartz · Semi-Automatic · Women · Digital)
     if (this.activeMovement !== 'all') {
       const targetMov = this.activeMovement.toLowerCase();
       items = items.filter(p => {
+        if (targetMov === 'women' || targetMov === 'ladies') {
+          const womenText = `${p.name || ''} ${p.brand || ''} ${p.category || ''} ${p.gender || ''} ${p.description || ''} ${(p.highlights || []).join(' ')}`.toLowerCase();
+          return Boolean(p.isWomen) || /\b(women|woman|women's|ladies|lady|unisex|female|girl|girls)\b/i.test(womenText);
+        }
         const rawMov = (p.movementType || p.movement || '').toLowerCase();
         if (targetMov === 'semi-automatic') {
           return rawMov.includes('semi') || rawMov.includes('manual') || rawMov.includes('mecha');
@@ -670,7 +674,8 @@ class OrvelApp {
     const searchVal = (document.getElementById('catalog-inline-search')?.value || document.getElementById('catalog-inline-search-mobile')?.value || '').trim().toLowerCase();
     if (searchVal.length > 0) {
       items = items.filter(p => {
-        const fullText = `${p.name} ${p.brand} ${p.collectionName || ''} ${p.movement || ''} ${p.dialColor || ''} ${p.strapMaterial || ''}`.toLowerCase();
+        const womenTags = p.isWomen ? 'women ladies unisex' : '';
+        const fullText = `${p.name} ${p.brand} ${p.collectionName || ''} ${p.movement || ''} ${p.dialColor || ''} ${p.strapMaterial || ''} ${p.gender || ''} ${(p.highlights || []).join(' ')} ${womenTags}`.toLowerCase();
         return fullText.includes(searchVal);
       });
     }

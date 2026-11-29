@@ -48,8 +48,8 @@ export const boutiqueConfig = {
   shopping: {
     currencySymbol: "PKR",
     freeShippingThreshold: 15000,
-    deliveryNotice: "Complimentary Insured Courier & Cash on Delivery (COD) Across Pakistan Above PKR 15,000 (PKR 500 Below)",
-    standardShippingFee: 500,
+    deliveryNotice: "Complimentary Insured Courier & Cash on Delivery (COD) Across Pakistan Above PKR 15,000 (PKR 200 Below)",
+    standardShippingFee: 200,
     deliveryTimeLocal: "24–48 Hours within Lahore · 2–3 Business Days Nationwide via Tracked Insured Courier",
     deliveryTimeInternational: "5–7 Business Days via DHL Express",
     servicePolicy: "2-Year Atelier Warranty · 7-Day Returns · Signature Box, Polish Cloth & Sizing Kit"
@@ -208,11 +208,11 @@ export const boutiqueConfig = {
       badge: "06 · RACING MACHINES ON THE WRIST",
       name: "Richard Mille",
       title: "Richard Mille",
-      tagline: "4 Curated Timepieces",
-      subtitle: "4 Curated Timepieces",
+      tagline: "5 Curated Timepieces",
+      subtitle: "5 Curated Timepieces",
       description: "Ultra-contemporary ergonomic architecture and featherweight resilience.",
       image: "assets/images/collections/richard-mille-brand-card.jpg?v=20261124v17",
-      itemCount: "4 Curated Timepieces",
+      itemCount: "5 Curated Timepieces",
       ctaText: "EXPLORE RICHARD MILLE"
     },
     {
@@ -268,11 +268,17 @@ export const boutiqueConfig = {
       dialColor: "Curated Luxury Sunburst / Skeleton Dial",
       crystal: "Scratch-Resistant Sapphire / Hardlex Mineral",
       waterResistance: "5 ATM (50 Meters)",
-      variants: [{"name": "Standard Reference", "image": "assets/images/products/p-01-main.jpg"}],
+      variants: [{ "name": "Standard Reference", "image": "assets/images/products/p-01-main.jpg" }],
       description: "TAG HEUER-CARRERA featuring Quartz Movement | Date Working | Leather Strap | Master Lock | Smooth Machine Movement. Luxury finishing with smooth sweep movement and precision craftsmanship.",
       image: "assets/images/products/p-01-main.jpg",
       secondaryImage: "assets/images/products/p-01-dial.jpg",
-      gallery: ["assets/images/products/p-01-main.jpg", "assets/images/products/p-01-dial.jpg"],
+      gallery: [
+        "assets/images/products/p-01-main.jpg",
+        "assets/images/products/p-01-dial.jpg",
+        "assets/images/products/p-01-hand.jpg",
+        "assets/images/products/p-01-back.jpg",
+        "assets/images/products/p-01-clasp.jpg"
+      ],
       highlights: ["Quartz Movement", "Date Working", "Leather Strap", "Master Lock"]
     },
     {
@@ -295,11 +301,18 @@ export const boutiqueConfig = {
       dialColor: "Curated Luxury Sunburst / Skeleton Dial",
       crystal: "Scratch-Resistant Sapphire / Hardlex Mineral",
       waterResistance: "5 ATM (50 Meters)",
-      variants: [{"name": "Standard Reference", "image": "assets/images/products/p-02-main.jpg"}],
+      variants: [{ "name": "Standard Reference", "image": "assets/images/products/p-02-main.jpg" }],
       description: "TISSOT-PRX featuring Quartz Movement | Date Working | Highly Grade Chain | Dual Lock | Smooth Machine Movement. Luxury finishing with smooth sweep movement and precision craftsmanship.",
       image: "assets/images/products/p-02-main.jpg",
       secondaryImage: "assets/images/products/p-02-dial.jpg",
-      gallery: ["assets/images/products/p-02-main.jpg", "assets/images/products/p-02-dial.jpg"],
+      gallery: [
+        "assets/images/products/p-02-main.jpg",
+        "assets/images/products/p-02-dial.jpg",
+        "assets/images/products/p-02-hand.jpg",
+        "assets/images/products/p-02-side.jpg",
+        "assets/images/products/p-02-bracelet.jpg",
+        "assets/images/products/p-02-back.jpg"
+      ],
       highlights: ["Quartz Movement", "Date Working", "Highly Grade Chain", "Dual Lock"]
     },
     {
@@ -322,11 +335,17 @@ export const boutiqueConfig = {
       dialColor: "Horizontal Teak Pattern Black Dial with Date Window",
       crystal: "Domed Scratch-Resistant Sapphire Crystal",
       waterResistance: "5 ATM (50 Meters)",
-      variants: [{"name": "Standard Reference", "image": "assets/images/products/p-03-main.jpg?v=20261124v3"}],
+      variants: [{ "name": "Standard Reference", "image": "assets/images/products/p-03-main.jpg?v=20261124v3" }],
       description: "OMEGA-SEAMASTER CO-AXIAL featuring Luxury Black | Smooth Machine Movement | Date Working | Highly Grade Chain | Dual Lock. Luxury finishing with smooth sweep movement and precision craftsmanship.",
       image: "assets/images/products/p-03-main.jpg?v=20261124v3",
       secondaryImage: "assets/images/products/p-03-dial.jpg?v=20261124v3",
-      gallery: ["assets/images/products/p-03-main.jpg?v=20261124v3", "assets/images/products/p-03-dial.jpg?v=20261124v3"],
+      gallery: [
+        "assets/images/products/p-03-main.jpg?v=20261124v3",
+        "assets/images/products/p-03-dial.jpg?v=20261124v3",
+        "assets/images/products/p-03-hand.jpg",
+        "assets/images/products/p-03-side.jpg",
+        "assets/images/products/p-03-back.jpg"
+      ],
       highlights: ["Luxury Black", "Smooth Machine Movement", "Date Working", "Highly Grade Chain"]
     },
     {
@@ -349,11 +368,18 @@ export const boutiqueConfig = {
       dialColor: "Royal Sunburst Blue Dial with Applied Roman Numerals",
       crystal: "Curved Scratch-Resistant Sapphire Crystal",
       waterResistance: "5 ATM (50 Meters)",
-      variants: [{"name": "Standard Reference", "image": "assets/images/products/p-04-main.jpg"}],
+      variants: [{ "name": "Standard Reference", "image": "assets/images/products/p-04-main.jpg" }],
       description: "PATEK PHILIPPE-GENEVE featuring Down Second Working | Date Working | Genuine Leather Strap | Butterfly Original Lock | Quartz Movement | Smooth Machine Movement. Luxury finishing with smooth sweep movement and precision craftsmanship.",
       image: "assets/images/products/p-04-main.jpg",
       secondaryImage: "assets/images/products/p-04-dial.jpg",
-      gallery: ["assets/images/products/p-04-main.jpg", "assets/images/products/p-04-dial.jpg"],
+      gallery: [
+        "assets/images/products/p-04-main.jpg",
+        "assets/images/products/p-04-dial.jpg",
+        "assets/images/products/p-04-hand.jpg",
+        "assets/images/products/p-04-angle.jpg",
+        "assets/images/products/p-04-strap.jpg",
+        "assets/images/products/p-04-clasp.jpg"
+      ],
       highlights: ["Down Second Working", "Date Working", "Genuine Leather Strap", "Butterfly Original Lock"]
     },
     {
@@ -376,11 +402,17 @@ export const boutiqueConfig = {
       dialColor: "Skeleton Architectural Dial with Blue & Red Accents",
       crystal: "Curved Scratch-Resistant Sapphire / Hardlex Mineral",
       waterResistance: "5 ATM (50 Meters)",
-      variants: [{"name": "Standard Reference", "image": "assets/images/products/p-05-main.jpg"}],
+      variants: [{ "name": "Standard Reference", "image": "assets/images/products/p-05-main.jpg" }],
       description: "RICHARD MILLE featuring Fabric Strap | Quartz Movement | Smooth Machine Movement | Moon White Case With Black Dial. Luxury finishing with smooth sweep movement and precision craftsmanship.",
       image: "assets/images/products/p-05-main.jpg",
       secondaryImage: "assets/images/products/p-05-dial.jpg",
-      gallery: ["assets/images/products/p-05-main.jpg", "assets/images/products/p-05-dial.jpg"],
+      gallery: [
+        "assets/images/products/p-05-main.jpg",
+        "assets/images/products/p-05-dial.jpg",
+        "assets/images/products/p-05-hand.jpg",
+        "assets/images/products/p-05-strap.jpg",
+        "assets/images/products/p-05-pillow.jpg"
+      ],
       highlights: ["Fabric Strap", "Quartz Movement", "Smooth Machine Movement", "Moon White Case With Black Dial"]
     },
     {
@@ -403,11 +435,17 @@ export const boutiqueConfig = {
       dialColor: "Curated Luxury Sunburst / Skeleton Dial",
       crystal: "Scratch-Resistant Sapphire / Hardlex Mineral",
       waterResistance: "5 ATM (50 Meters)",
-      variants: [{"name": "Standard Reference", "image": "assets/images/products/p-06-main.jpg"}],
+      variants: [{ "name": "Standard Reference", "image": "assets/images/products/p-06-main.jpg" }],
       description: "TISSOT-QUARTZ featuring Quartz Movement | Date Working | Down Second Working | Highly Grade Chain | Dual Lock | Smooth Machine Movement. Luxury finishing with smooth sweep movement and precision craftsmanship.",
       image: "assets/images/products/p-06-main.jpg",
       secondaryImage: "assets/images/products/p-06-dial.jpg",
-      gallery: ["assets/images/products/p-06-main.jpg", "assets/images/products/p-06-dial.jpg"],
+      gallery: [
+        "assets/images/products/p-06-main.jpg",
+        "assets/images/products/p-06-dial.jpg",
+        "assets/images/products/p-06-angle.jpg",
+        "assets/images/products/p-06-hand.jpg",
+        "assets/images/products/p-06-back.jpg"
+      ],
       highlights: ["Quartz Movement", "Date Working", "Down Second Working", "Highly Grade Chain"]
     },
     {
@@ -430,11 +468,18 @@ export const boutiqueConfig = {
       dialColor: "Horizontally Embossed Ribbed Black Dial with Gold Markers",
       crystal: "Scratch-Resistant Sapphire Crystal",
       waterResistance: "5 ATM (50 Meters)",
-      variants: [{"name": "Standard Reference", "image": "assets/images/products/p-07-main.jpg?v=20261124v3"}],
+      variants: [{ "name": "Standard Reference", "image": "assets/images/products/p-07-main.jpg?v=20261124v3" }],
       description: "PATEK PHILIPPE NAUTILUS TWO-TONE featuring Date Working | Highly Grade Chain | Dual Lock | 2 Tone Chain Style | Quibee Dial | Smooth Machine Movement. Luxury finishing with smooth sweep movement and precision craftsmanship.",
       image: "assets/images/products/p-07-main.jpg?v=20261124v3",
       secondaryImage: "assets/images/products/p-07-dial.jpg?v=20261124v3",
-      gallery: ["assets/images/products/p-07-main.jpg?v=20261124v3", "assets/images/products/p-07-dial.jpg?v=20261124v3"],
+      gallery: [
+        "assets/images/products/p-07-main.jpg?v=20261124v3",
+        "assets/images/products/p-07-dial.jpg?v=20261124v3",
+        "assets/images/products/p-07-hand.jpg",
+        "assets/images/products/p-07-angle.jpg",
+        "assets/images/products/p-07-bracelet.jpg",
+        "assets/images/products/p-07-back.jpg"
+      ],
       highlights: ["Date Working", "Highly Grade Chain", "Dual Lock", "2 Tone Chain Style"]
     },
     {
@@ -454,14 +499,19 @@ export const boutiqueConfig = {
       powerReserve: "48-Hour Power Reserve",
       strapMaterial: "Black Leather Strap with Master Lock",
       strapWidth: "22mm",
-      dialColor: "Black Dial with Rose Gold Chronograph Subdials",
+      dialColor: "Black Dial with Gold Chronograph Subdials",
       crystal: "Scratch-Resistant Sapphire Crystal",
       waterResistance: "5 ATM (50 Meters)",
-      variants: [{"name": "Standard Reference", "image": "assets/images/products/p-08-main.jpg"}],
+      variants: [{ "name": "Standard Reference", "image": "assets/images/products/p-08-main.jpg?v=20261128v1" }],
       description: "TISSOT PRX 1853 featuring Automatic Movement | Like Stop Watch Working | Smooth Machine Movement | Date Working | 2 Tone Case With Black | Highly Grade Leather Strap | Master Lock. Luxury finishing with smooth sweep movement and precision craftsmanship.",
-      image: "assets/images/products/p-08-main.jpg",
-      secondaryImage: "assets/images/products/p-08-dial.jpg",
-      gallery: ["assets/images/products/p-08-main.jpg", "assets/images/products/p-08-dial.jpg"],
+      image: "assets/images/products/p-08-main.jpg?v=20261128v1",
+      secondaryImage: "assets/images/products/p-08-dial.jpg?v=20261128v1",
+      gallery: [
+        "assets/images/products/p-08-main.jpg?v=20261128v1",
+        "assets/images/products/p-08-dial.jpg?v=20261128v1",
+        "assets/images/products/p-08-pillow.jpg",
+        "assets/images/products/p-08-back.jpg"
+      ],
       highlights: ["Automatic Movement", "Like Stop Watch Working", "Smooth Machine Movement", "Date Working"]
     },
     {
@@ -484,11 +534,17 @@ export const boutiqueConfig = {
       dialColor: "Sunburst Royal Blue Dial with Date Window",
       crystal: "Scratch-Resistant Sapphire Crystal",
       waterResistance: "5 ATM (50 Meters)",
-      variants: [{"name": "Standard Reference", "image": "assets/images/products/p-09-main.jpg?v=20261124v2"}],
+      variants: [{ "name": "Standard Reference", "image": "assets/images/products/p-09-main.jpg?v=20261128v1" }],
       description: "TISSOT PRX 1853 BLUE featuring Semi Auto Movement | Smooth Machine Movement | Date Working | Silver Case With Blue | Highly Grade Chain | Dual Lock. Luxury finishing with smooth sweep movement and precision craftsmanship.",
-      image: "assets/images/products/p-09-main.jpg?v=20261124v2",
-      secondaryImage: "assets/images/products/p-09-dial.jpg?v=20261124v2",
-      gallery: ["assets/images/products/p-09-main.jpg?v=20261124v2", "assets/images/products/p-09-dial.jpg?v=20261124v2"],
+      image: "assets/images/products/p-09-main.jpg?v=20261128v1",
+      secondaryImage: "assets/images/products/p-09-dial.jpg?v=20261128v1",
+      gallery: [
+        "assets/images/products/p-09-main.jpg?v=20261128v1",
+        "assets/images/products/p-09-dial.jpg?v=20261128v1",
+        "assets/images/products/p-09-front.jpg",
+        "assets/images/products/p-09-angle.jpg",
+        "assets/images/products/p-09-back.jpg"
+      ],
       highlights: ["Semi Auto Movement", "Smooth Machine Movement", "Date Working", "Silver Case With Blue"]
     },
     {
@@ -511,11 +567,17 @@ export const boutiqueConfig = {
       dialColor: "Sunburst Bottle Green Dial with Gold Accents",
       crystal: "Scratch-Resistant Sapphire Crystal",
       waterResistance: "5 ATM (50 Meters)",
-      variants: [{"name": "Standard Reference", "image": "assets/images/products/p-10-main.jpg?v=20261124v2"}],
+      variants: [{ "name": "Standard Reference", "image": "assets/images/products/p-10-main.jpg?v=20261128v1" }],
       description: "TISSOT PRX 1853 TWO-TONE GREEN featuring Semi Auto Movement | Smooth Machine Movement | Date Working | 2 Tone Chain With Bottle Green | Highly Grade Chain | Dual Lock. Luxury finishing with smooth sweep movement and precision craftsmanship.",
-      image: "assets/images/products/p-10-main.jpg?v=20261124v2",
+      image: "assets/images/products/p-10-main.jpg?v=20261128v1",
       secondaryImage: "assets/images/products/p-10-dial.jpg?v=20261124v2",
-      gallery: ["assets/images/products/p-10-main.jpg?v=20261124v2", "assets/images/products/p-10-dial.jpg?v=20261124v2"],
+      gallery: [
+        "assets/images/products/p-10-main.jpg?v=20261128v1",
+        "assets/images/products/p-10-dial.jpg?v=20261124v2",
+        "assets/images/products/p-10-pillow.jpg",
+        "assets/images/products/p-10-side.jpg",
+        "assets/images/products/p-10-back.jpg"
+      ],
       highlights: ["Semi Auto Movement", "Smooth Machine Movement", "Date Working", "2 Tone Chain With Bottle Green"]
     },
     {
@@ -538,11 +600,17 @@ export const boutiqueConfig = {
       dialColor: "Matte Black Chronograph Dial with Date Window",
       crystal: "Scratch-Resistant Sapphire Crystal",
       waterResistance: "5 ATM (50 Meters)",
-      variants: [{"name": "Standard Reference", "image": "assets/images/products/p-11-main.jpg?v=20261124v2"}],
+      variants: [{ "name": "Standard Reference", "image": "assets/images/products/p-11-main.jpg?v=20261128v1" }],
       description: "OMEGA-SEAMASTER CO-AXIAL MASTER CHRONOMETER featuring Automatic Movement | Like Stop Watch Working | Smooth Machine Movement | Date Working | Silver Case With Black | Highly Grade Chain | Dual Lock. Luxury finishing with smooth sweep movement and precision craftsmanship.",
-      image: "assets/images/products/p-11-main.jpg?v=20261124v2",
-      secondaryImage: "assets/images/products/p-11-dial.jpg?v=20261124v2",
-      gallery: ["assets/images/products/p-11-main.jpg?v=20261124v2", "assets/images/products/p-11-dial.jpg?v=20261124v2"],
+      image: "assets/images/products/p-11-main.jpg?v=20261128v1",
+      secondaryImage: "assets/images/products/p-11-dial.jpg?v=20261128v1",
+      gallery: [
+        "assets/images/products/p-11-main.jpg?v=20261128v1",
+        "assets/images/products/p-11-dial.jpg?v=20261128v1",
+        "assets/images/products/p-11-pillow.jpg",
+        "assets/images/products/p-11-angle.jpg",
+        "assets/images/products/p-11-clasp.jpg"
+      ],
       highlights: ["Automatic Movement", "Like Stop Watch Working", "Smooth Machine Movement", "Date Working"]
     },
     {
@@ -565,11 +633,18 @@ export const boutiqueConfig = {
       dialColor: "Curated Luxury Sunburst / Skeleton Dial",
       crystal: "Scratch-Resistant Sapphire / Hardlex Mineral",
       waterResistance: "5 ATM (50 Meters)",
-      variants: [{"name": "Standard Reference", "image": "assets/images/products/p-12-main.jpg"}],
+      variants: [{ "name": "Standard Reference", "image": "assets/images/products/p-12-main.jpg" }],
       description: "OMEGA-SEAMASTER CO-AXIAL MASTER CHRONOMETER featuring Automatic Movement | Like Stop Watch Working | Smooth Machine Movement | Date Working | Silver Case With Olive Green | Highly Grade Strap | Buckle Lock. Luxury finishing with smooth sweep movement and precision craftsmanship.",
       image: "assets/images/products/p-12-main.jpg",
       secondaryImage: "assets/images/products/p-12-dial.jpg",
-      gallery: ["assets/images/products/p-12-main.jpg", "assets/images/products/p-12-dial.jpg"],
+      gallery: [
+        "assets/images/products/p-12-main.jpg",
+        "assets/images/products/p-12-dial.jpg",
+        "assets/images/products/p-12-hand.jpg",
+        "assets/images/products/p-12-pillow.jpg",
+        "assets/images/products/p-12-buckle.jpg",
+        "assets/images/products/p-12-back.jpg"
+      ],
       highlights: ["Automatic Movement", "Like Stop Watch Working", "Smooth Machine Movement", "Date Working"]
     },
     {
@@ -592,11 +667,18 @@ export const boutiqueConfig = {
       dialColor: "Curated Luxury Sunburst / Skeleton Dial",
       crystal: "Scratch-Resistant Sapphire / Hardlex Mineral",
       waterResistance: "5 ATM (50 Meters)",
-      variants: [{"name": "Standard Reference", "image": "assets/images/products/p-13-main.jpg?v=20261124v12"}],
+      variants: [{ "name": "Standard Reference", "image": "assets/images/products/p-13-main.jpg?v=20261124v12" }],
       description: "OMEGA-SEAMASTER CO-AXIAL MASTER CHRONOMETER featuring Automatic Movement | Like Stop Watch Working | Smooth Machine Movement | Date Working | Silver Case With Choco Brown | Highly Grade Strap | Buckle Lock. Luxury finishing with smooth sweep movement and precision craftsmanship.",
       image: "assets/images/products/p-13-main.jpg?v=20261124v12",
       secondaryImage: "assets/images/products/p-13-dial.jpg?v=20261124v12",
-      gallery: ["assets/images/products/p-13-main.jpg?v=20261124v12", "assets/images/products/p-13-dial.jpg?v=20261124v12"],
+      gallery: [
+        "assets/images/products/p-13-main.jpg?v=20261124v12",
+        "assets/images/products/p-13-dial.jpg?v=20261124v12",
+        "assets/images/products/p-13-pillow.jpg",
+        "assets/images/products/p-13-angle.jpg",
+        "assets/images/products/p-13-buckle.jpg",
+        "assets/images/products/p-13-back.jpg"
+      ],
       highlights: ["Automatic Movement", "Like Stop Watch Working", "Smooth Machine Movement", "Date Working"]
     },
     {
@@ -619,11 +701,18 @@ export const boutiqueConfig = {
       dialColor: "Curated Luxury Sunburst / Skeleton Dial",
       crystal: "Scratch-Resistant Sapphire / Hardlex Mineral",
       waterResistance: "5 ATM (50 Meters)",
-      variants: [{"name": "Standard Reference", "image": "assets/images/products/p-14-main.jpg"}],
+      variants: [{ "name": "Standard Reference", "image": "assets/images/products/p-14-main.jpg" }],
       description: "TAG HEUER MONACO featuring Smooth Machine Movement | Chronograph Working | Date Working | Highly Grade Chain | Heavy Weight | Dual Lock | Party / Official Wearing. Luxury finishing with smooth sweep movement and precision craftsmanship.",
       image: "assets/images/products/p-14-main.jpg",
       secondaryImage: "assets/images/products/p-14-dial.jpg",
-      gallery: ["assets/images/products/p-14-main.jpg", "assets/images/products/p-14-dial.jpg"],
+      gallery: [
+        "assets/images/products/p-14-main.jpg",
+        "assets/images/products/p-14-dial.jpg",
+        "assets/images/products/p-14-hand.jpg",
+        "assets/images/products/p-14-closeup.jpg",
+        "assets/images/products/p-14-pillow.jpg",
+        "assets/images/products/p-14-back.jpg"
+      ],
       highlights: ["Smooth Machine Movement", "Chronograph Working", "Date Working", "Highly Grade Chain"]
     },
     {
@@ -646,11 +735,17 @@ export const boutiqueConfig = {
       dialColor: "Matte Black Chronograph Dial with Date Window",
       crystal: "Scratch-Resistant Sapphire Crystal",
       waterResistance: "5 ATM (50 Meters)",
-      variants: [{"name": "Standard Reference", "image": "assets/images/products/p-15-main.jpg"}],
+      variants: [{ "name": "Standard Reference", "image": "assets/images/products/p-15-main.jpg?v=20261127v2" }],
       description: "INSUCH 1998 FULLY AUTOMATIC featuring Fully Automatic | Silver Case With Bottle Blue Dial | Smooth Machine Movement | Highly Grade Chain | Party / Official Wearing | Box With Printing Bag. Luxury finishing with smooth sweep movement and precision craftsmanship.",
-      image: "assets/images/products/p-15-main.jpg",
+      image: "assets/images/products/p-15-main.jpg?v=20261127v2",
       secondaryImage: "assets/images/products/p-15-dial.jpg",
-      gallery: ["assets/images/products/p-15-main.jpg", "assets/images/products/p-15-dial.jpg"],
+      gallery: [
+        "assets/images/products/p-15-main.jpg?v=20261127v2",
+        "assets/images/products/p-15-dial.jpg",
+        "assets/images/products/p-15-pillow.jpg",
+        "assets/images/products/p-15-angle.jpg",
+        "assets/images/products/p-15-back.jpg"
+      ],
       highlights: ["Fully Automatic", "Silver Case With Bottle Blue Dial", "Smooth Machine Movement", "Highly Grade Chain"]
     },
     {
@@ -673,11 +768,17 @@ export const boutiqueConfig = {
       dialColor: "Matte Black Chronograph Dial with Date Window",
       crystal: "Scratch-Resistant Sapphire Crystal",
       waterResistance: "5 ATM (50 Meters)",
-      variants: [{"name": "Standard Reference", "image": "assets/images/products/p-16-main.jpg"}],
+      variants: [{ "name": "Standard Reference", "image": "assets/images/products/p-16-main.jpg?v=20261128v1" }],
       description: "INSUCH 1998 FULLY AUTOMATIC featuring Fully Automatic | Silver Case With Bottle Green | Smooth Machine Movement | Highly Grade Chain | Party / Official Wearing | Box With Printing Bag. Luxury finishing with smooth sweep movement and precision craftsmanship.",
-      image: "assets/images/products/p-16-main.jpg",
+      image: "assets/images/products/p-16-main.jpg?v=20261128v1",
       secondaryImage: "assets/images/products/p-16-dial.jpg",
-      gallery: ["assets/images/products/p-16-main.jpg", "assets/images/products/p-16-dial.jpg"],
+      gallery: [
+        "assets/images/products/p-16-main.jpg?v=20261128v1",
+        "assets/images/products/p-16-dial.jpg",
+        "assets/images/products/p-16-pillow.jpg",
+        "assets/images/products/p-16-angle.jpg",
+        "assets/images/products/p-16-back.jpg"
+      ],
       highlights: ["Fully Automatic", "Silver Case With Bottle Green", "Smooth Machine Movement", "Highly Grade Chain"]
     },
     {
@@ -700,11 +801,17 @@ export const boutiqueConfig = {
       dialColor: "Curated Luxury Sunburst / Skeleton Dial",
       crystal: "Scratch-Resistant Sapphire / Hardlex Mineral",
       waterResistance: "5 ATM (50 Meters)",
-      variants: [{"name": "Standard Reference", "image": "assets/images/products/p-17-main.jpg"}],
+      variants: [{ "name": "Standard Reference", "image": "assets/images/products/p-17-main.jpg" }],
       description: "OMEGA-SEAMASTER PROFESSIONAL featuring Quartz Movement | Co-Axial Master Chronometer | 300m / 1000ft | Smooth Machine Movement | Date Working | Highly Grade Silicone Strap | Buckle Lock. Luxury finishing with smooth sweep movement and precision craftsmanship.",
       image: "assets/images/products/p-17-main.jpg",
       secondaryImage: "assets/images/products/p-17-dial.jpg",
-      gallery: ["assets/images/products/p-17-main.jpg", "assets/images/products/p-17-dial.jpg"],
+      gallery: [
+        "assets/images/products/p-17-main.jpg",
+        "assets/images/products/p-17-dial.jpg",
+        "assets/images/products/p-17-angle.jpg",
+        "assets/images/products/p-17-hand.jpg",
+        "assets/images/products/p-17-back.jpg"
+      ],
       highlights: ["Quartz Movement", "Co-Axial Master Chronometer", "300m / 1000ft", "Smooth Machine Movement"]
     },
     {
@@ -727,11 +834,17 @@ export const boutiqueConfig = {
       dialColor: "Curated Luxury Sunburst / Skeleton Dial",
       crystal: "Scratch-Resistant Sapphire / Hardlex Mineral",
       waterResistance: "5 ATM (50 Meters)",
-      variants: [{"name": "Standard Reference", "image": "assets/images/products/p-18-main.jpg"}],
+      variants: [{ "name": "Standard Reference", "image": "assets/images/products/p-18-main.jpg" }],
       description: "TUBULAR 1 featuring Quartz Movement | Smooth Machine Movement | Date Working | Highly Grade Leather Strap | Buckle Lock. Luxury finishing with smooth sweep movement and precision craftsmanship.",
       image: "assets/images/products/p-18-main.jpg",
       secondaryImage: "assets/images/products/p-18-dial.jpg",
-      gallery: ["assets/images/products/p-18-main.jpg", "assets/images/products/p-18-dial.jpg"],
+      gallery: [
+        "assets/images/products/p-18-main.jpg",
+        "assets/images/products/p-18-dial.jpg",
+        "assets/images/products/p-18-front.jpg",
+        "assets/images/products/p-18-strap.jpg",
+        "assets/images/products/p-18-back.jpg"
+      ],
       highlights: ["Quartz Movement", "Smooth Machine Movement", "Date Working", "Highly Grade Leather Strap"]
     },
     {
@@ -754,11 +867,18 @@ export const boutiqueConfig = {
       dialColor: "Curated Luxury Sunburst / Skeleton Dial",
       crystal: "Scratch-Resistant Sapphire / Hardlex Mineral",
       waterResistance: "5 ATM (50 Meters)",
-      variants: [{"name": "Standard Reference", "image": "assets/images/products/p-20-main.jpg"}],
+      variants: [{ "name": "Standard Reference", "image": "assets/images/products/p-20-main.jpg" }],
       description: "TUBULAR - BIG 7 featuring Quartz Movement | Smooth Machine Movement | Date Working | Highly Grade Leather Strap | Buckle Lock. Luxury finishing with smooth sweep movement and precision craftsmanship.",
       image: "assets/images/products/p-20-main.jpg",
       secondaryImage: "assets/images/products/p-20-dial.jpg",
-      gallery: ["assets/images/products/p-20-main.jpg", "assets/images/products/p-20-dial.jpg"],
+      gallery: [
+        "assets/images/products/p-20-main.jpg",
+        "assets/images/products/p-20-dial.jpg",
+        "assets/images/products/p-20-hand.jpg",
+        "assets/images/products/p-20-buckle.jpg",
+        "assets/images/products/p-20-strap.jpg",
+        "assets/images/products/p-20-leather.jpg"
+      ],
       highlights: ["Quartz Movement", "Smooth Machine Movement", "Date Working", "Highly Grade Leather Strap"]
     },
     {
@@ -781,11 +901,18 @@ export const boutiqueConfig = {
       dialColor: "Curated Luxury Sunburst / Skeleton Dial",
       crystal: "Scratch-Resistant Sapphire / Hardlex Mineral",
       waterResistance: "5 ATM (50 Meters)",
-      variants: [{"name": "Standard Reference", "image": "assets/images/products/p-21-main.jpg"}],
+      variants: [{ "name": "Standard Reference", "image": "assets/images/products/p-21-main.jpg" }],
       description: "TUBULAR DIGITAL ANALOGUE featuring Quartz Movement | Smooth Machine Movement | Date/Month/Alarm Working | Highly Grade Leather Strap | Buckle Lock. Luxury finishing with smooth sweep movement and precision craftsmanship.",
       image: "assets/images/products/p-21-main.jpg",
       secondaryImage: "assets/images/products/p-21-dial.jpg",
-      gallery: ["assets/images/products/p-21-main.jpg", "assets/images/products/p-21-dial.jpg"],
+      gallery: [
+        "assets/images/products/p-21-main.jpg",
+        "assets/images/products/p-21-dial.jpg",
+        "assets/images/products/p-21-hand.jpg",
+        "assets/images/products/p-21-side.jpg",
+        "assets/images/products/p-21-back.jpg",
+        "assets/images/products/p-21-strap.jpg"
+      ],
       highlights: ["Quartz Movement", "Smooth Machine Movement", "Date/Month/Alarm Working", "Highly Grade Leather Strap"]
     },
     {
@@ -808,11 +935,17 @@ export const boutiqueConfig = {
       dialColor: "Curated Luxury Sunburst / Skeleton Dial",
       crystal: "Scratch-Resistant Sapphire / Hardlex Mineral",
       waterResistance: "5 ATM (50 Meters)",
-      variants: [{"name": "Standard Reference", "image": "assets/images/products/p-22-main.jpg"}],
+      variants: [{ "name": "Standard Reference", "image": "assets/images/products/p-22-main.jpg" }],
       description: "TUBULAR 2 featuring Quartz Movement | Smooth Machine Movement | Date Working | Highly Grade Leather Strap | Buckle Lock. Luxury finishing with smooth sweep movement and precision craftsmanship.",
       image: "assets/images/products/p-22-main.jpg",
       secondaryImage: "assets/images/products/p-22-dial.jpg",
-      gallery: ["assets/images/products/p-22-main.jpg", "assets/images/products/p-22-dial.jpg"],
+      gallery: [
+        "assets/images/products/p-22-main.jpg",
+        "assets/images/products/p-22-dial.jpg",
+        "assets/images/products/p-22-pillow.jpg",
+        "assets/images/products/p-22-buckle.jpg",
+        "assets/images/products/p-22-side.jpg"
+      ],
       highlights: ["Quartz Movement", "Smooth Machine Movement", "Date Working", "Highly Grade Leather Strap"]
     },
     {
@@ -835,11 +968,19 @@ export const boutiqueConfig = {
       dialColor: "Curated Luxury Sunburst / Skeleton Dial",
       crystal: "Scratch-Resistant Sapphire / Hardlex Mineral",
       waterResistance: "5 ATM (50 Meters)",
-      variants: [{"name": "Standard Reference", "image": "assets/images/products/p-23-main.jpg"}],
+      variants: [{ "name": "Standard Reference", "image": "assets/images/products/p-23-main.jpg" }],
       description: "TUBULAR 3 featuring Quartz Movement | Smooth Machine Movement | Date Working | Down Second Working | Highly Grade Leather Strap | Buckle Lock. Luxury finishing with smooth sweep movement and precision craftsmanship.",
       image: "assets/images/products/p-23-main.jpg",
       secondaryImage: "assets/images/products/p-23-dial.jpg",
-      gallery: ["assets/images/products/p-23-main.jpg", "assets/images/products/p-23-dial.jpg"],
+      gallery: [
+        "assets/images/products/p-23-main.jpg",
+        "assets/images/products/p-23-dial.jpg",
+        "assets/images/products/p-23-hand.jpg",
+        "assets/images/products/p-23-pillow.jpg",
+        "assets/images/products/p-23-angle.jpg",
+        "assets/images/products/p-23-back.jpg",
+        "assets/images/products/p-23-buckle.jpg"
+      ],
       highlights: ["Quartz Movement", "Smooth Machine Movement", "Date Working", "Down Second Working"]
     },
     {
@@ -862,11 +1003,18 @@ export const boutiqueConfig = {
       dialColor: "Curated Luxury Sunburst / Skeleton Dial",
       crystal: "Scratch-Resistant Sapphire / Hardlex Mineral",
       waterResistance: "5 ATM (50 Meters)",
-      variants: [{"name": "Standard Reference", "image": "assets/images/products/p-24-main.jpg"}],
+      variants: [{ "name": "Standard Reference", "image": "assets/images/products/p-24-main.jpg" }],
       description: "MARTYN LINE featuring Smooth Machine Movement | Rose Gold Case With White Dial | Genuine Leather Strap | Buckle Lock | Party / Official Wearing. Luxury finishing with smooth sweep movement and precision craftsmanship.",
       image: "assets/images/products/p-24-main.jpg",
       secondaryImage: "assets/images/products/p-24-dial.jpg",
-      gallery: ["assets/images/products/p-24-main.jpg", "assets/images/products/p-24-dial.jpg"],
+      gallery: [
+        "assets/images/products/p-24-main.jpg",
+        "assets/images/products/p-24-dial.jpg",
+        "assets/images/products/p-24-front.jpg",
+        "assets/images/products/p-24-strap.jpg",
+        "assets/images/products/p-24-buckle.jpg",
+        "assets/images/products/p-24-back.jpg"
+      ],
       highlights: ["Smooth Machine Movement", "Rose Gold Case With White Dial", "Genuine Leather Strap", "Buckle Lock"]
     },
     {
@@ -889,11 +1037,18 @@ export const boutiqueConfig = {
       dialColor: "Curated Luxury Sunburst / Skeleton Dial",
       crystal: "Scratch-Resistant Sapphire / Hardlex Mineral",
       waterResistance: "5 ATM (50 Meters)",
-      variants: [{"name": "Standard Reference", "image": "assets/images/products/p-25-main.jpg"}],
+      variants: [{ "name": "Standard Reference", "image": "assets/images/products/p-25-main.jpg" }],
       description: "MARTYN LINE BLACK featuring Smooth Machine Movement | Silver Case With Golden Dial | Genuine Leather Strap | Buckle Lock | Party / Official Wearing. Luxury finishing with smooth sweep movement and precision craftsmanship.",
       image: "assets/images/products/p-25-main.jpg",
       secondaryImage: "assets/images/products/p-25-dial.jpg",
-      gallery: ["assets/images/products/p-25-main.jpg", "assets/images/products/p-25-dial.jpg"],
+      gallery: [
+        "assets/images/products/p-25-main.jpg",
+        "assets/images/products/p-25-dial.jpg",
+        "assets/images/products/p-25-front.jpg",
+        "assets/images/products/p-25-back.jpg",
+        "assets/images/products/p-25-strap.jpg",
+        "assets/images/products/p-25-buckle.jpg"
+      ],
       highlights: ["Smooth Machine Movement", "Silver Case With Golden Dial", "Genuine Leather Strap", "Buckle Lock"]
     },
     {
@@ -906,6 +1061,8 @@ export const boutiqueConfig = {
       price: 6500,
       badge: "In Stock",
       isBestSeller: false,
+      gender: "Women / Unisex",
+      isWomen: true,
       caseSize: "38mm",
       caseThickness: "9.5mm",
       movement: "Quartz Movement \u00b7 Smooth Machine Movement \u00b7 Precision Timing",
@@ -916,11 +1073,17 @@ export const boutiqueConfig = {
       dialColor: "Matte Black Chronograph Dial with Date Window",
       crystal: "Scratch-Resistant Sapphire Crystal",
       waterResistance: "5 ATM (50 Meters)",
-      variants: [{"name": "Standard Reference", "image": "assets/images/products/p-26-main.jpg"}],
+      variants: [{ "name": "Standard Reference", "image": "assets/images/products/p-26-main.jpg" }],
       description: "CARTIER featuring Unisex | Date Working | Highly Grade Chain | Dual Lock | Down Second Working | Silver Case With Green Dial | Smooth Machine Movement. Luxury finishing with smooth sweep movement and precision craftsmanship.",
       image: "assets/images/products/p-26-main.jpg",
       secondaryImage: "assets/images/products/p-26-dial.jpg",
-      gallery: ["assets/images/products/p-26-main.jpg", "assets/images/products/p-26-dial.jpg"],
+      gallery: [
+        "assets/images/products/p-26-main.jpg",
+        "assets/images/products/p-26-dial.jpg",
+        "assets/images/products/p-26-hand.jpg",
+        "assets/images/products/p-26-angle.jpg",
+        "assets/images/products/p-26-back.jpg"
+      ],
       highlights: ["Unisex", "Date Working", "Highly Grade Chain", "Dual Lock"]
     },
     {
@@ -943,11 +1106,17 @@ export const boutiqueConfig = {
       dialColor: "Curated Luxury Sunburst / Skeleton Dial",
       crystal: "Scratch-Resistant Sapphire / Hardlex Mineral",
       waterResistance: "5 ATM (50 Meters)",
-      variants: [{"name": "Standard Reference", "image": "assets/images/products/p-27-main.jpg"}],
+      variants: [{ "name": "Standard Reference", "image": "assets/images/products/p-27-main.jpg" }],
       description: "RICHARD MILLE - BLUE FABRIC STRAP METAL CASE featuring Highly Fabric Strap | 2 Colours Available | Metal Case Not Plastic | Party / Casual Wearing | COD Available. Luxury finishing with smooth sweep movement and precision craftsmanship.",
       image: "assets/images/products/p-27-main.jpg",
       secondaryImage: "assets/images/products/p-27-dial.jpg",
-      gallery: ["assets/images/products/p-27-main.jpg", "assets/images/products/p-27-dial.jpg"],
+      gallery: [
+        "assets/images/products/p-27-main.jpg",
+        "assets/images/products/p-27-dial.jpg",
+        "assets/images/products/p-27-hand.jpg",
+        "assets/images/products/p-27-back.jpg",
+        "assets/images/products/p-27-side.jpg"
+      ],
       highlights: ["Highly Fabric Strap", "2 Colours Available", "Metal Case Not Plastic", "Party / Casual Wearing"]
     },
     {
@@ -970,11 +1139,17 @@ export const boutiqueConfig = {
       dialColor: "Curated Luxury Sunburst / Skeleton Dial",
       crystal: "Scratch-Resistant Sapphire / Hardlex Mineral",
       waterResistance: "5 ATM (50 Meters)",
-      variants: [{"name": "Standard Reference", "image": "assets/images/products/p-28-main.jpg"}],
+      variants: [{ "name": "Standard Reference", "image": "assets/images/products/p-28-main.jpg" }],
       description: "RICHARD MILLE - ORANGE STRAP METAL CASE featuring Highly Grade Silicone Strap | Metal Case Not Plastic | Party / Casual Wearing | COD Available. Luxury finishing with smooth sweep movement and precision craftsmanship.",
       image: "assets/images/products/p-28-main.jpg",
       secondaryImage: "assets/images/products/p-28-dial.jpg",
-      gallery: ["assets/images/products/p-28-main.jpg", "assets/images/products/p-28-dial.jpg"],
+      gallery: [
+        "assets/images/products/p-28-main.jpg",
+        "assets/images/products/p-28-dial.jpg",
+        "assets/images/products/p-28-hand.jpg",
+        "assets/images/products/p-28-back.jpg",
+        "assets/images/products/p-28-side.jpg"
+      ],
       highlights: ["Highly Grade Silicone Strap", "Metal Case Not Plastic", "Party / Casual Wearing", "COD Available"]
     },
     {
@@ -997,12 +1172,153 @@ export const boutiqueConfig = {
       dialColor: "Curated Luxury Sunburst / Skeleton Dial",
       crystal: "Scratch-Resistant Sapphire / Hardlex Mineral",
       waterResistance: "5 ATM (50 Meters)",
-      variants: [{"name": "Standard Reference", "image": "assets/images/products/p-29-main.jpg"}],
+      variants: [{ "name": "Standard Reference", "image": "assets/images/products/p-29-main.jpg" }],
       description: "RICHARD MILLE - RED STRAP WHITE METAL CASE featuring Highly Grade Silicone Strap | Metal Case Not Plastic | Party / Casual Wearing | COD Available. Luxury finishing with smooth sweep movement and precision craftsmanship.",
       image: "assets/images/products/p-29-main.jpg",
       secondaryImage: "assets/images/products/p-29-dial.jpg",
-      gallery: ["assets/images/products/p-29-main.jpg", "assets/images/products/p-29-dial.jpg"],
+      gallery: [
+        "assets/images/products/p-29-main.jpg",
+        "assets/images/products/p-29-dial.jpg",
+        "assets/images/products/p-29-hand.jpg",
+        "assets/images/products/p-29-side.jpg",
+        "assets/images/products/p-29-back.jpg"
+      ],
       highlights: ["Highly Grade Silicone Strap", "Metal Case Not Plastic", "Party / Casual Wearing", "COD Available"]
+    },
+    {
+      id: "csv-prod-30",
+      name: "BELLEDA AUTOMATIC",
+      brand: "Belleda",
+      category: "belleda",
+      collection: "belleda",
+      collectionName: "Belleda",
+      price: 7500,
+      badge: "Mechanical",
+      isBestSeller: false,
+      caseSize: "42mm",
+      caseThickness: "12.5mm",
+      movement: "Automatic Movement \u00b7 Smooth Machine Movement \u00b7 Precision Timing",
+      movementType: "Automatic",
+      powerReserve: "48-Hour Power Reserve",
+      strapMaterial: "Genuine Leather Strap with Buckle Lock",
+      strapWidth: "22mm",
+      dialColor: "Green Skeleton Automatic Dial with Green Bezel",
+      crystal: "Scratch-Resistant Sapphire Crystal",
+      waterResistance: "3 ATM (30 Meters)",
+      variants: [{ "name": "Standard Reference", "image": "assets/images/products/p-30-main.jpg?v=20261129v1" }],
+      description: "BELLEDA AUTOMATIC featuring Smooth Machine Movement | Genuine Leather Strap | Buckle Lock | Party / Official Wearing. Luxury finishing with smooth sweep movement and precision craftsmanship.",
+      image: "assets/images/products/p-30-main.jpg?v=20261129v1",
+      secondaryImage: "assets/images/products/p-30-dial.jpg?v=20261129v1",
+      gallery: [
+        "assets/images/products/p-30-main.jpg?v=20261129v1",
+        "assets/images/products/p-30-dial.jpg?v=20261129v1",
+        "assets/images/products/p-30-hand.jpg?v=20261129v1",
+        "assets/images/products/p-30-back.jpg?v=20261129v1",
+        "assets/images/products/p-30-tag.jpg?v=20261129v1"
+      ],
+      highlights: ["Smooth Machine Movement", "Genuine Leather Strap", "Buckle Lock", "Party / Official Wearing"]
+    },
+    {
+      id: "csv-prod-31",
+      name: "OMEGA-SEAMASTER CO-AXIAL MASTER CHRONOMETER",
+      brand: "Omega",
+      category: "omega",
+      collection: "omega",
+      collectionName: "Omega",
+      price: 11500,
+      badge: "Mechanical",
+      isBestSeller: false,
+      caseSize: "42mm",
+      caseThickness: "13.5mm",
+      movement: "Automatic Movement \u00b7 Smooth Machine Movement \u00b7 Precision Timing",
+      movementType: "Automatic",
+      powerReserve: "48-Hour Power Reserve",
+      strapMaterial: "Highly Grade Strap with Buckle Lock",
+      strapWidth: "20mm",
+      dialColor: "Redwine Sunburst Chronograph Dial with Black Case & Date Window",
+      crystal: "Scratch-Resistant Sapphire Crystal",
+      waterResistance: "5 ATM (50 Meters)",
+      variants: [{ "name": "Standard Reference", "image": "assets/images/products/p-31-main.jpg" }],
+      description: "OMEGA-SEAMASTER CO-AXIAL MASTER CHRONOMETER featuring Automatic Movement | Like Stop Watch Working | Smooth Machine Movement | Date Working | Black Case With Redwine | Highly Grade Strap | Buckle Lock. Luxury finishing with smooth sweep movement and precision craftsmanship.",
+      image: "assets/images/products/p-31-main.jpg",
+      secondaryImage: "assets/images/products/p-31-dial.jpg?v=20261129v1",
+      gallery: [
+        "assets/images/products/p-31-main.jpg",
+        "assets/images/products/p-31-dial.jpg?v=20261129v1",
+        "assets/images/products/p-31-pillow.jpg",
+        "assets/images/products/p-31-angle.jpg",
+        "assets/images/products/p-31-back.jpg"
+      ],
+      highlights: ["Automatic Movement", "Like Stop Watch Working", "Smooth Machine Movement", "Date Working"]
+    },
+    {
+      id: "csv-prod-32",
+      name: "RICHARD MILLE - BLACK FABRIC STRAP METAL CASE",
+      brand: "Richard Mille",
+      category: "richard-mille",
+      collection: "richard-mille",
+      collectionName: "Richard Mille",
+      price: 4500,
+      badge: "In Stock",
+      isBestSeller: false,
+      caseSize: "44mm x 50mm",
+      caseThickness: "14.0mm",
+      movement: "Quartz Movement · Smooth Machine Movement · Precision Timing",
+      movementType: "Quartz",
+      powerReserve: "3-Year Swiss Battery",
+      strapMaterial: "Highly Grade Silicone Strap",
+      strapWidth: "25mm",
+      dialColor: "Skeleton Architectural Dial with Silver Metal Case & Black Strap",
+      crystal: "Scratch-Resistant Sapphire / Hardlex Mineral",
+      waterResistance: "5 ATM (50 Meters)",
+      variants: [{ "name": "Standard Reference", "image": "assets/images/products/p-32-main.jpg" }],
+      description: "RICHARD MILLE - BLACK FABRIC STRAP METAL CASE featuring Highly Grade Silicone Strap | Metal Case Not Plastic | Party / Casual Wearing | COD Available. Luxury finishing with smooth sweep movement and precision craftsmanship.",
+      image: "assets/images/products/p-32-main.jpg",
+      secondaryImage: "assets/images/products/p-32-dial.jpg",
+      gallery: [
+        "assets/images/products/p-32-main.jpg",
+        "assets/images/products/p-32-dial.jpg",
+        "assets/images/products/p-32-hand.jpg",
+        "assets/images/products/p-32-back.jpg",
+        "assets/images/products/p-32-side.jpg"
+      ],
+      highlights: ["Highly Grade Silicone Strap", "Metal Case Not Plastic", "Party / Casual Wearing", "COD Available"]
+    },
+    {
+      id: "csv-prod-33",
+      name: "ANNIE TIME FEMALE WATCH",
+      brand: "Annie Time",
+      category: "annie-time",
+      collection: "annie-time",
+      collectionName: "Annie Time",
+      price: 4500,
+      badge: "In Stock",
+      isBestSeller: false,
+      gender: "Women / Ladies",
+      isWomen: true,
+      caseSize: "24mm x 32mm",
+      caseThickness: "8.5mm",
+      movement: "Quartz Movement · Smooth Machine Movement · Precision Timing",
+      movementType: "Quartz",
+      powerReserve: "3-Year Swiss Battery",
+      strapMaterial: "Highly Grade Golden Steel Chain with Dual Lock",
+      strapWidth: "14mm",
+      dialColor: "Bottle Green Contrast Dial with Crystal-Set Golden Case",
+      crystal: "Faceted Scratch-Resistant Sapphire Crystal",
+      waterResistance: "3 ATM (30 Meters)",
+      variants: [{ "name": "Standard Reference", "image": "assets/images/products/p-33-main.jpg" }],
+      description: "ANNIE TIME FEMALE WATCH — Highly Grade Golden with Bottle Green Contrast Chain Watch for Female featuring Quartz Movement | Smooth Machine Movement | Highly Grade Chain | Dual Lock. Luxury finishing with smooth sweep movement and precision craftsmanship.",
+      image: "assets/images/products/p-33-main.jpg",
+      secondaryImage: "assets/images/products/p-33-dial.jpg",
+      gallery: [
+        "assets/images/products/p-33-main.jpg",
+        "assets/images/products/p-33-dial.jpg",
+        "assets/images/products/p-33-hand.jpg",
+        "assets/images/products/p-33-angle.jpg",
+        "assets/images/products/p-33-side.jpg",
+        "assets/images/products/p-33-back.jpg"
+      ],
+      highlights: ["Quartz Movement", "Smooth Machine Movement", "Highly Grade Chain", "Dual Lock"]
     },
   ],
 

@@ -4,7 +4,7 @@
  * Designed & Engineered for MalikAxiom Technology
  */
 
-import { boutiqueConfig } from './config.js?v=20261125insta';
+import { boutiqueConfig } from './config.js?v=20261129v4';
 
 // No-op audio tick sounds so scrolling NEVER produces ticking noises
 export function playTickSound() { return; }

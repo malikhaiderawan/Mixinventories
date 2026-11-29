@@ -4,7 +4,7 @@
  * Designed & Engineered for MalikAxiom Technology
  */
 
-import { boutiqueConfig } from './config.js?v=20261125insta';
+import { boutiqueConfig } from './config.js?v=20261129v4';
 
 const CART_STORAGE_KEY = 'orvel_cart_v1';
 const WISHLIST_STORAGE_KEY = 'orvel_wishlist_v1';
@@ -273,31 +273,44 @@ export class WatchStore {
    * Please confirm availability and delivery details.
    */
   generateWhatsAppOrderMessage(brandName = boutiqueConfig.brand.name) {
-    if (this.cart.length === 0) {
+    const activeCart = this.cart.length > 0 ? this.cart : this.loadCart();
+    if (activeCart.length === 0) {
       return `Hello ${brandName},\n\nI am viewing your fine timepieces collection and would like to speak with an atelier horologist.`;
     }
 
     let itemsBlock = '';
-    this.cart.forEach((item, index) => {
-      const itemHeader = this.cart.length > 1 ? `Timepiece ${index + 1}:\n` : '';
-      itemsBlock += `${itemHeader}` +
-        `Model: ${item.name}\n` +
-        `Variant: ${item.selectedVariant || 'Standard Configuration'}\n` +
-        `Quantity: ${item.quantity}\n` +
-        `Price: ${this.formatPKR(item.price * item.quantity)}\n\n`;
+    let totalPieces = 0;
+    let totalAmount = 0;
+
+    activeCart.forEach((item, index) => {
+      const qty = Math.max(1, Number(item.quantity) || 1);
+      const unitPrice = Number(item.price) || 0;
+      const lineTotal = unitPrice * qty;
+      totalPieces += qty;
+      totalAmount += lineTotal;
+
+      const sizePart = item.caseSize ? `${item.caseSize} · ` : '';
+      const variantPart = item.selectedVariant || 'Standard Reference';
+      itemsBlock += `${index + 1}. *${item.name}*\n` +
+        `   • Spec: ${sizePart}${variantPart}\n` +
+        `   • Qty: ${qty} × ${this.formatPKR(unitPrice)} = *${this.formatPKR(lineTotal)}*\n\n`;
     });
 
-    const total = this.formatPKR(this.getSubtotal());
-    const deliveryStatus = this.isFreeShippingEligible()
-      ? "Delivery: Complimentary Insured Armoured Delivery (Above PKR 15,000)"
-      : `Delivery: Standard Insured Shipping (${this.formatPKR(boutiqueConfig.shopping.standardShippingFee)})`;
+    const isFree = totalAmount >= boutiqueConfig.shopping.freeShippingThreshold;
+    const deliveryFee = isFree ? 0 : (boutiqueConfig.shopping.standardShippingFee || 200);
+    const deliveryStatus = isFree
+      ? "Complimentary Insured Armoured Delivery (Above PKR 15,000)"
+      : `Standard Insured Courier (${this.formatPKR(deliveryFee)})`;
+    const total = this.formatPKR(totalAmount);
 
     return `Hello ${brandName},\n\n` +
-      `I would like to order:\n\n` +
+      `I would like to place an order:\n\n` +
       `${itemsBlock}` +
-      `${deliveryStatus}\n` +
-      `Total: ${total}\n\n` +
-      `Please confirm availability and delivery details.`;
+      `*Order Summary:*\n` +
+      `• Total Watches: ${totalPieces}\n` +
+      `• Delivery: ${deliveryStatus}\n` +
+      `• Subtotal Payable: *${total}*\n\n` +
+      `Please confirm availability and Cash on Delivery (COD) details.`;
   }
 
   getWhatsAppCheckoutUrl(phoneNumber = boutiqueConfig.contact.whatsappNumber, brandName) {
