@@ -175,6 +175,10 @@ export class UIManager {
           this.closeDetailZoomLightbox();
           return;
         }
+        if (window.concierge && window.concierge.isOpen) {
+          window.concierge.close();
+          return;
+        }
         closeDrawer();
         this.closeWishlist();
         this.closeCompareModal();
@@ -703,12 +707,12 @@ export class UIManager {
       this.showToast(isAdded ? `Saved "${this.activeDetailProduct.name}" to your wishlist.` : `Removed "${this.activeDetailProduct.name}" from wishlist.`);
     });
 
-    // Ask with AI Button
+    // Ask with AI Button — keep product detail modal open underneath so closing chat returns to it
     askAiBtn?.addEventListener('click', () => {
       if (!this.activeDetailProduct) return;
       const prod = this.activeDetailProduct;
       const variant = this.selectedVariant;
-      this.closeProductDetail();
+      this.stopDetailSlideshow();
       this.openAiAssistant(prod, variant);
     });
 

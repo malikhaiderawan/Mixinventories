@@ -7,7 +7,7 @@
 
 import { boutiqueConfig } from './config.js?v=20261129v4';
 import { store } from './store.js?v=20261129v2';
-import { ui } from './ui.js?v=20261130v1';
+import { ui } from './ui.js?v=20261130v2';
 
 export const categoryShowcaseData = [
   {

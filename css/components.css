@@ -7849,6 +7849,11 @@ body.modal-scroll-locked {
     border-radius: 14px;
   }
 
+  body:has(#product-detail-modal.is-open) .concierge-panel.is-open {
+    bottom: 0.75rem !important;
+    max-height: calc(100dvh - 1.5rem) !important;
+  }
+
   .concierge-panel.is-expanded {
     bottom: 0.5rem !important;
     top: 0.5rem !important;
