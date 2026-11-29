@@ -171,6 +171,10 @@ export class UIManager {
     // Global keyboard Escape
     document.addEventListener('keydown', (e) => {
       if (e.key === 'Escape') {
+        if (this.isZoomLightboxOpen) {
+          this.closeDetailZoomLightbox();
+          return;
+        }
         closeDrawer();
         this.closeWishlist();
         this.closeCompareModal();
@@ -653,6 +657,22 @@ export class UIManager {
       this.stepDetailGallery(1);
     });
 
+    // Fullscreen & Zoom Lightbox Trigger (bottom-right button + clicking main image)
+    const fullscreenBtn = document.getElementById('detail-fullscreen-btn');
+    const mainImgWrap = document.getElementById('detail-main-img-wrap');
+    fullscreenBtn?.addEventListener('click', (e) => {
+      e.stopPropagation();
+      this.pauseDetailSlideshowManual();
+      this.openDetailZoomLightbox(this.detailGalleryIndex || 0);
+    });
+    mainImgWrap?.addEventListener('click', (e) => {
+      if (e.target.closest('button')) return;
+      this.pauseDetailSlideshowManual();
+      this.openDetailZoomLightbox(this.detailGalleryIndex || 0);
+    });
+
+    this.initDetailZoomLightbox();
+
     // Gallery Hover Pause & Resume
     galleryCol?.addEventListener('pointerenter', () => {
       this.isDetailGalleryHovered = true;
@@ -783,6 +803,226 @@ export class UIManager {
   stepDetailGallery(direction = 1) {
     if (this.detailGalleryImages.length <= 1) return;
     this.switchDetailGalleryImage(this.detailGalleryIndex + direction, true);
+  }
+
+  initDetailZoomLightbox() {
+    const lightbox = document.getElementById('detail-zoom-lightbox');
+    const stage = document.getElementById('detail-zoom-stage');
+    const img = document.getElementById('detail-zoom-img');
+    const titleEl = document.getElementById('detail-zoom-title');
+    const counterEl = document.getElementById('detail-zoom-counter');
+    const closeBtn = document.getElementById('detail-zoom-close');
+    const zoomInBtn = document.getElementById('detail-zoom-in');
+    const zoomOutBtn = document.getElementById('detail-zoom-out');
+    const zoomResetBtn = document.getElementById('detail-zoom-reset');
+    const prevBtn = document.getElementById('detail-zoom-prev');
+    const nextBtn = document.getElementById('detail-zoom-next');
+    if (!lightbox || !stage || !img) return;
+
+    this.isZoomLightboxOpen = false;
+    let zoomScale = 1;
+    let panX = 0;
+    let panY = 0;
+    let isDragging = false;
+    let didDrag = false;
+    let dragStartX = 0;
+    let dragStartY = 0;
+    let startPanX = 0;
+    let startPanY = 0;
+    let pinchStartDist = 0;
+    let pinchStartScale = 1;
+    let touchSwipeStartX = 0;
+    let touchSwipeStartY = 0;
+
+    const applyTransform = (animate = false) => {
+      img.style.transition = animate ? 'transform 0.22s cubic-bezier(0.16, 1, 0.3, 1)' : 'none';
+      if (zoomScale <= 1) {
+        panX = 0;
+        panY = 0;
+      } else {
+        const maxPanX = (stage.clientWidth * (zoomScale - 1)) / 2 + 40;
+        const maxPanY = (stage.clientHeight * (zoomScale - 1)) / 2 + 40;
+        panX = Math.max(-maxPanX, Math.min(maxPanX, panX));
+        panY = Math.max(-maxPanY, Math.min(maxPanY, panY));
+      }
+      img.style.transform = `translate3d(${panX}px, ${panY}px, 0) scale(${zoomScale})`;
+      img.classList.toggle('is-zoomed', zoomScale > 1.05);
+      if (zoomResetBtn) {
+        zoomResetBtn.textContent = `${Math.round(zoomScale * 100)}%`;
+      }
+    };
+
+    const setZoom = (nextScale, animate = true) => {
+      zoomScale = Math.max(1, Math.min(4, Number(nextScale) || 1));
+      applyTransform(animate);
+    };
+
+    const syncLightboxImage = () => {
+      const imgs = this.detailGalleryImages || [];
+      if (!imgs.length) return;
+      const idx = (this.detailGalleryIndex + imgs.length) % imgs.length;
+      img.src = imgs[idx];
+      if (titleEl) {
+        titleEl.textContent = this.activeDetailProduct?.name || 'TIMEPIECE';
+      }
+      if (counterEl) {
+        counterEl.textContent = `${idx + 1} / ${imgs.length}`;
+      }
+      const hasMulti = imgs.length > 1;
+      if (prevBtn) prevBtn.style.display = hasMulti ? 'flex' : 'none';
+      if (nextBtn) nextBtn.style.display = hasMulti ? 'flex' : 'none';
+      zoomScale = 1;
+      panX = 0;
+      panY = 0;
+      applyTransform(false);
+    };
+
+    this.openDetailZoomLightbox = (startIndex = 0) => {
+      if (!this.detailGalleryImages || !this.detailGalleryImages.length) return;
+      this.detailGalleryIndex = (startIndex + this.detailGalleryImages.length) % this.detailGalleryImages.length;
+      syncLightboxImage();
+      this.isZoomLightboxOpen = true;
+      lightbox.classList.add('is-open');
+      lightbox.setAttribute('aria-hidden', 'false');
+      this.lockBodyScroll();
+    };
+
+    this.closeDetailZoomLightbox = () => {
+      if (!this.isZoomLightboxOpen) return;
+      this.isZoomLightboxOpen = false;
+      lightbox.classList.remove('is-open');
+      lightbox.setAttribute('aria-hidden', 'true');
+      zoomScale = 1;
+      panX = 0;
+      panY = 0;
+      applyTransform(false);
+      this.unlockBodyScroll();
+      this.scheduleDetailSlideshowResume(2500);
+    };
+
+    closeBtn?.addEventListener('click', this.closeDetailZoomLightbox);
+    lightbox.addEventListener('click', (e) => {
+      if (e.target === lightbox || e.target === stage) {
+        this.closeDetailZoomLightbox();
+      }
+    });
+
+    zoomInBtn?.addEventListener('click', (e) => {
+      e.stopPropagation();
+      setZoom(zoomScale + 0.5, true);
+    });
+    zoomOutBtn?.addEventListener('click', (e) => {
+      e.stopPropagation();
+      setZoom(zoomScale - 0.5, true);
+    });
+    zoomResetBtn?.addEventListener('click', (e) => {
+      e.stopPropagation();
+      setZoom(1, true);
+    });
+
+    prevBtn?.addEventListener('click', (e) => {
+      e.stopPropagation();
+      this.switchDetailGalleryImage(this.detailGalleryIndex - 1, false);
+      syncLightboxImage();
+    });
+    nextBtn?.addEventListener('click', (e) => {
+      e.stopPropagation();
+      this.switchDetailGalleryImage(this.detailGalleryIndex + 1, false);
+      syncLightboxImage();
+    });
+
+    // Click image to toggle zoom (1x <-> 2.2x)
+    img.addEventListener('click', (e) => {
+      e.stopPropagation();
+      if (didDrag) {
+        didDrag = false;
+        return;
+      }
+      setZoom(zoomScale > 1.1 ? 1 : 2.2, true);
+    });
+
+    // Mouse wheel zoom
+    stage.addEventListener('wheel', (e) => {
+      e.preventDefault();
+      const delta = e.deltaY < 0 ? 0.3 : -0.3;
+      setZoom(zoomScale + delta, false);
+    }, { passive: false });
+
+    // Mouse drag pan when zoomed
+    img.addEventListener('mousedown', (e) => {
+      if (zoomScale <= 1) return;
+      e.preventDefault();
+      isDragging = true;
+      didDrag = false;
+      dragStartX = e.clientX;
+      dragStartY = e.clientY;
+      startPanX = panX;
+      startPanY = panY;
+    });
+    window.addEventListener('mousemove', (e) => {
+      if (!isDragging) return;
+      const dx = e.clientX - dragStartX;
+      const dy = e.clientY - dragStartY;
+      if (Math.abs(dx) > 4 || Math.abs(dy) > 4) didDrag = true;
+      panX = startPanX + dx;
+      panY = startPanY + dy;
+      applyTransform(false);
+    });
+    window.addEventListener('mouseup', () => {
+      isDragging = false;
+    });
+
+    // Touch pinch-to-zoom, pan when zoomed, and swipe when 1x
+    const getTouchDist = (t1, t2) => Math.hypot(t2.clientX - t1.clientX, t2.clientY - t1.clientY);
+    stage.addEventListener('touchstart', (e) => {
+      if (e.touches.length === 2) {
+        pinchStartDist = getTouchDist(e.touches[0], e.touches[1]);
+        pinchStartScale = zoomScale;
+      } else if (e.touches.length === 1) {
+        touchSwipeStartX = e.touches[0].clientX;
+        touchSwipeStartY = e.touches[0].clientY;
+        if (zoomScale > 1) {
+          isDragging = true;
+          didDrag = false;
+          dragStartX = e.touches[0].clientX;
+          dragStartY = e.touches[0].clientY;
+          startPanX = panX;
+          startPanY = panY;
+        }
+      }
+    }, { passive: true });
+
+    stage.addEventListener('touchmove', (e) => {
+      if (e.touches.length === 2 && pinchStartDist > 0) {
+        e.preventDefault();
+        const dist = getTouchDist(e.touches[0], e.touches[1]);
+        setZoom(pinchStartScale * (dist / pinchStartDist), false);
+      } else if (e.touches.length === 1 && isDragging && zoomScale > 1) {
+        e.preventDefault();
+        const dx = e.touches[0].clientX - dragStartX;
+        const dy = e.touches[0].clientY - dragStartY;
+        if (Math.abs(dx) > 4 || Math.abs(dy) > 4) didDrag = true;
+        panX = startPanX + dx;
+        panY = startPanY + dy;
+        applyTransform(false);
+      }
+    }, { passive: false });
+
+    stage.addEventListener('touchend', (e) => {
+      if (e.touches.length < 2) pinchStartDist = 0;
+      if (isDragging) {
+        isDragging = false;
+        return;
+      }
+      if (zoomScale <= 1.05 && e.changedTouches.length === 1) {
+        const dx = touchSwipeStartX - e.changedTouches[0].clientX;
+        const dy = touchSwipeStartY - e.changedTouches[0].clientY;
+        if (Math.abs(dx) > Math.abs(dy) * 1.5 && Math.abs(dx) > 45) {
+          this.switchDetailGalleryImage(this.detailGalleryIndex + (dx > 0 ? 1 : -1), false);
+          syncLightboxImage();
+        }
+      }
+    }, { passive: true });
   }
 
   startDetailSlideshow() {

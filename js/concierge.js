@@ -9,7 +9,7 @@
 
 import { boutiqueConfig } from './config.js?v=20261129v4';
 import { store } from './store.js?v=20261129v2';
-import { ui } from './ui.js?v=20261129v2';
+import { ui } from './ui.js?v=20261130v1';
 
 const SAFE_BRIDGE_FALLBACK_REPLY =
   "I'm temporarily unable to retrieve an automated response. Please reach our concierge directly on WhatsApp below for immediate assistance.";

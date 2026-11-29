@@ -60,7 +60,7 @@
 
   <!-- Core Stylesheets -->
   <link rel="stylesheet" href="css/main.css?v=20261125scrollfix3">
-  <link rel="stylesheet" href="css/components.css?v=20261129v3">
+  <link rel="stylesheet" href="css/components.css?v=20261130v1">
   <link rel="stylesheet" href="css/animations.css?v=20261108arachne2">
   <link rel="stylesheet" href="css/category-showcase.css?v=20261125cardwish">
 
@@ -1376,6 +1376,18 @@
               </svg>
             </button>
 
+            <!-- Bottom-Right Fullscreen & Zoom Button -->
+            <button class="detail-fullscreen-btn" id="detail-fullscreen-btn" type="button"
+              aria-label="View photo in full screen and zoom" title="Full Screen &amp; Zoom">
+              <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+                stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <polyline points="15 3 21 3 21 9" />
+                <polyline points="9 21 3 21 3 15" />
+                <line x1="21" y1="3" x2="14" y2="10" />
+                <line x1="3" y1="21" x2="10" y2="14" />
+              </svg>
+            </button>
+
             <!-- Subtle Autoplay Indicator -->
             <div class="detail-slideshow-progress" id="detail-slideshow-progress" aria-hidden="true">
               <div class="detail-slideshow-progress-bar" id="detail-progress-bar"></div>
@@ -2087,9 +2099,48 @@
     <span class="wa-float-tooltip">WhatsApp Concierge</span>
   </a>
 
+  <!-- Fullscreen Product Image Zoom Lightbox -->
+  <div class="detail-zoom-lightbox" id="detail-zoom-lightbox" aria-hidden="true" role="dialog" aria-modal="true"
+    aria-label="Full Screen Timepiece Zoom Viewer" data-lenis-prevent="true">
+    <div class="detail-zoom-topbar">
+      <div class="detail-zoom-meta">
+        <span class="detail-zoom-title" id="detail-zoom-title">TIMEPIECE</span>
+        <span class="detail-zoom-counter" id="detail-zoom-counter">1 / 1</span>
+      </div>
+      <div class="detail-zoom-controls">
+        <button type="button" class="detail-zoom-ctrl-btn" id="detail-zoom-out" aria-label="Zoom out" title="Zoom Out">−</button>
+        <button type="button" class="detail-zoom-level-btn" id="detail-zoom-reset" aria-label="Reset zoom" title="Reset Zoom">100%</button>
+        <button type="button" class="detail-zoom-ctrl-btn" id="detail-zoom-in" aria-label="Zoom in" title="Zoom In">+</button>
+        <button type="button" class="detail-zoom-close-btn" id="detail-zoom-close" aria-label="Close full screen viewer" title="Close">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"
+            stroke-linecap="round" stroke-linejoin="round">
+            <line x1="18" y1="6" x2="6" y2="18"></line>
+            <line x1="6" y1="6" x2="18" y2="18"></line>
+          </svg>
+        </button>
+      </div>
+    </div>
+
+    <div class="detail-zoom-stage" id="detail-zoom-stage">
+      <button type="button" class="detail-zoom-arrow prev" id="detail-zoom-prev" aria-label="Previous photo">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+          <path d="M15 18l-6-6 6-6" />
+        </svg>
+      </button>
+      <img id="detail-zoom-img" class="detail-zoom-img" src="" alt="Full screen timepiece zoom view" draggable="false">
+      <button type="button" class="detail-zoom-arrow next" id="detail-zoom-next" aria-label="Next photo">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+          <path d="M9 18l6-6-6-6" />
+        </svg>
+      </button>
+    </div>
+
+    <div class="detail-zoom-hint">Click, scroll, or pinch to zoom · Drag when zoomed</div>
+  </div>
+
   <!-- Application Entry Point (ES Module) -->
-  <script type="module" src="js/app.js?v=20261129v4"></script>
-  <script type="module" src="js/category-showcase.js?v=20261129v4"></script>
+  <script type="module" src="js/app.js?v=20261130v1"></script>
+  <script type="module" src="js/category-showcase.js?v=20261130v1"></script>
 </body>
 
 </html>

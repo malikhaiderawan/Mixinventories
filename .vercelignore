@@ -16,4 +16,5 @@ qa-data/
 scripts/
 /ORVEL-*.md
 /ORVEL-*.json
+*.zip
 
